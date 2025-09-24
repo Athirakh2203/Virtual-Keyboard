@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Keyboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="./script.js" defer></script>
+</head>
+<body class="vh-100 d-flex justify-content-center align-items-center bg-dark">
+  <div class="container bg-secondary p-4 rounded shadow" style="max-width: 820px;">
+    
+    <textarea id="output" class="form-control mb-3" rows="3" placeholder="Type here..."></textarea>
+
+    <!-- Numbers Row -->
+    <div class="row g-1 text-center mb-2">
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('1')">1</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('2')">2</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('3')">3</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('4')">4</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('5')">5</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('6')">6</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('7')">7</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('8')">8</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('9')">9</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('0')">0</button></div>
+      <div class="col-2"><button class="btn btn-dark w-100" onclick="backspace()">backspace</button></div>
+    </div>
+
+    <!-- Symbols Row -->
+    <div class="row g-1 text-center mb-2">
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('-')">-</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('+')">+</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('!')">!</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('@')">@</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('#')">#</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('$')">$</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('%')">%</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('^')">^</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('&')">&</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('*')">*</button></div>
+    </div>
+
+    <!-- Q Row -->
+    <div class="row g-1 text-center mb-2">
+      <div class="col-2"><button class="btn btn-dark w-100" onclick="toggleCaps()">Caps</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('Q')">Q</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('W')">W</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('E')">E</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('R')">R</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('T')">T</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('Y')">Y</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('U')">U</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('I')">I</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('O')">O</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('P')">P</button></div>
+      <div class="col-2"><button class="btn btn-dark w-100" onclick="enter()">Enter</button></div>
+    </div>
+
+    <!-- A Row -->
+    <div class="row g-1 text-center mb-2">
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('A')">A</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('S')">S</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('D')">D</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('F')">F</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('G')">G</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('H')">H</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('J')">J</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('K')">K</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('L')">L</button></div>
+    </div>
+
+    <!-- Z Row -->
+    <div class="row g-1 text-center">
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('Z')">Z</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('X')">X</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('C')">C</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('V')">V</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('B')">B</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('N')">N</button></div>
+      <div class="col"><button class="btn btn-outline-light w-100" onclick="typeKey('M')">M</button></div>
+      <div class="col-3"><button class="btn btn-dark w-100" onclick="typeKey(' ')">Space</button></div>
+    </div>
+  </div>
+</body>
+</html>
